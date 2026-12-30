@@ -1,91 +1,50 @@
-"use client";
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-// import { FaLinkedin, FaInstagram } from "react-icons/fa";
+import { ArrowUpRight, Github, Instagram, Linkedin, MapPin } from "lucide-react";
+import { PostCard } from "@/components/post-card";
+import { author, categories, posts } from "@/lib/posts-meta";
+import { site } from "@/lib/site";
 
-export default function Author() {
+export const metadata: Metadata = { title: "Hamza Ahmed, Author", description: author.bio, alternates: { canonical: "/author" } };
+
+export default function AuthorPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-12">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Author Section */}
-        <div className="flex flex-col items-center md:flex-row gap-8">
-          {/* Author Image */}
-          <div className="relative w-32 h-32 md:w-48 md:h-48 rounded-full overflow-hidden">
-            <Image
-              src="/Profile-Picture.jpg"
-              alt="Author"
-              fill
-              className="object-cover"
-            />
+    <>
+      <section className="border-b border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-950">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[320px_1fr] lg:items-center lg:px-8">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] shadow-2xl shadow-stone-900/15 lg:mx-0">
+            <Image src={author.avatar} alt={author.name} fill priority sizes="320px" className="object-cover" />
           </div>
-          {/* Author Info */}
-          <div className="text-center md:text-left flex-1">
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-gray-100">
-              Hamza Ahmed
-            </h1>
-            <p className="mt-2 text-lg sm:text-xl text-gray-600 dark:text-gray-300">
-              Web Developer | Content Creator
-            </p>
-            <p className="mt-4 text-gray-700 dark:text-gray-400 leading-relaxed">
-              Hamza is a passionate web developer with a love for crafting
-              beautiful and functional web experiences. He is always eager to
-              learn new technologies and share his knowledge with the community.
-            </p>
-            <div className="mt-6 flex justify-center md:justify-start gap-6">
-              <Link
-                href="https://www.linkedin.com/in/hamza-ahmed-9b38402b3/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-700 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-500"
-              >
-                <Image src="/linkedin.png" alt="Linkedin" width={28} height={28} />
-              </Link>
-              <Link
-                href="https://www.instagram.com/hamzaa_ahmed0"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-pink-600 hover:text-pink-700 dark:text-pink-400 dark:hover:text-pink-500"
-              >
-                <Image src="/instagram.png" alt="Instagram" width={28} height={28} />
-              </Link>
+          <div>
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">Author &amp; publisher</p>
+            <h1 className="mt-3 font-serif text-5xl font-black tracking-tight text-stone-950 dark:text-white sm:text-6xl">{author.name}</h1>
+            <p className="mt-3 text-xl font-semibold text-teal-800 dark:text-teal-300">{author.role}</p>
+            <p className="mt-6 max-w-3xl text-lg leading-9 text-stone-600 dark:text-stone-300">{author.bio} His work spans modern websites, AI agents that automate customer handling, web SEO and DevOps — and this journal is where the lessons become public.</p>
+            <p className="mt-4 flex items-center gap-2 font-semibold text-stone-500"><MapPin className="h-4 w-4" /> {author.location}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={site.portfolio} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-1.5 rounded-full bg-teal-800 px-5 font-bold text-white">Portfolio <ArrowUpRight className="h-4 w-4" /></a>
+              {[{ href: site.github, label: "GitHub", Icon: Github }, { href: site.linkedin, label: "LinkedIn", Icon: Linkedin }, { href: site.instagram, label: "Instagram", Icon: Instagram }].map(({ href, label, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full border border-stone-300 bg-white px-5 font-bold text-stone-700 transition hover:border-teal-700 hover:text-teal-800 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200"><Icon className="h-4 w-4" /> {label}</a>
+              ))}
+              <Link href="/contact" className="inline-flex h-11 items-center rounded-full border border-stone-300 bg-white px-5 font-bold text-stone-700 transition hover:border-teal-700 hover:text-teal-800 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-200">Contact</Link>
             </div>
+            <dl className="mt-10 grid max-w-xl grid-cols-3 gap-4">
+              {[[posts.length, "articles"], [categories.length, "topics"], ["3", "core services"]].map(([value, label]) => (
+                <div key={label} className="rounded-2xl bg-[#fbfaf7] p-4 dark:bg-stone-900"><dd className="font-serif text-3xl font-black text-stone-950 dark:text-white">{value}</dd><dt className="text-sm font-semibold text-stone-500">{label}</dt></div>
+              ))}
+            </dl>
           </div>
         </div>
-
-        {/* Author's Articles Section */}
-        <div className="mt-16">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 dark:text-gray-100 text-center md:text-left">
-            Recent Articles
-          </h2>
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              "How to Build a Portfolio Website",
-              "Mastering React",
-              "Introduction to Next.js",
-            ].map((article) => (
-              <div
-                key={article}
-                className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow"
-              >
-                <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">
-                  {article}
-                </h3>
-                <p className="mt-2 text-gray-600 dark:text-gray-400">
-                  A brief description of the article content. It could discuss
-                  web development trends, technologies, or tutorials.
-                </p>
-                <Link
-                  href="#"
-                  className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-500 mt-4 inline-block"
-                >
-                  Read More
-                </Link>
-              </div>
-            ))}
-          </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <p className="text-xs font-black uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">From Hamza</p>
+        <h2 className="mt-2 font-serif text-4xl font-black tracking-tight text-stone-950 dark:text-white">Latest articles</h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {posts.slice(0, 6).map((post) => <PostCard key={post.slug} post={post} />)}
         </div>
-      </div>
-    </div>
+        <div className="mt-10 text-center"><Link href="/blog" className="inline-flex h-12 items-center rounded-full bg-teal-800 px-7 font-bold text-white">View every article</Link></div>
+      </section>
+    </>
   );
 }
