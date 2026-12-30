@@ -30,7 +30,7 @@ export function ArticleTools({ slug, title, headings }: { slug: string; title: s
       saveReadingProgress(slug, next);
       const current = [...headings].reverse().find((heading) => {
         const element = document.getElementById(heading.id);
-        return element && element.getBoundingClientRect().top <= 150;
+        return element && element.getBoundingClientRect().top <= 190;
       });
       if (current) setActiveHeading(current.id);
       ticking = false;

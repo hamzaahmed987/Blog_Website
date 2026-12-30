@@ -23,7 +23,7 @@ export function SavedArticles() {
     <>
       <p className="mb-6 font-semibold text-stone-600 dark:text-stone-300">{saved.length} saved {saved.length === 1 ? "article" : "articles"} · stored privately in this browser</p>
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {saved.map((post) => post && <PostCard key={post.slug} post={post} />)}
+        {saved.map((post, index) => post && <PostCard key={post.slug} post={post} priority={index === 0} />)}
       </div>
     </>
   );

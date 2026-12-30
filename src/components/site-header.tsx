@@ -64,7 +64,7 @@ export function SiteHeader() {
               <span className="hidden md:inline">Search</span>
               <kbd className="hidden rounded-md bg-stone-100 px-1.5 py-0.5 text-[10px] font-bold text-stone-500 dark:bg-stone-800 lg:inline">Ctrl K</kbd>
             </button>
-            <Link href="/saved" className="relative grid h-10 w-10 place-items-center rounded-full border border-stone-300 bg-white text-stone-600 transition hover:border-teal-700 hover:text-teal-800 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300" aria-label={`Reading list, ${bookmarks.length} saved articles`}>
+            <Link href="/saved" className="relative grid h-10 w-10 place-items-center rounded-full border border-stone-300 bg-white text-stone-600 transition hover:border-teal-700 hover:text-teal-800 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300" aria-label={`Reading list, ${bookmarks.length} saved ${bookmarks.length === 1 ? "article" : "articles"}`}>
               <Bookmark className="h-4 w-4" />
               {bookmarks.length > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-amber-400 px-1 text-[10px] font-black text-stone-950">{bookmarks.length}</span>}
             </Link>

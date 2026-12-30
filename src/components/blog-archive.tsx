@@ -91,7 +91,7 @@ export function BlogArchive({ initialQuery = "", initialCategory = "All", initia
       </div>
 
       <div className="mt-7 flex flex-wrap items-center justify-between gap-3" aria-live="polite">
-        <p className="font-semibold text-stone-600 dark:text-stone-300">Showing <strong className="text-stone-950 dark:text-white">{Math.min(visible, filtered.length)}</strong> of <strong className="text-stone-950 dark:text-white">{filtered.length}</strong> {filtered.length === 1 ? "article" : "articles"}</p>
+        <p className="font-semibold text-stone-600 dark:text-stone-300">Showing <strong className="text-stone-950 dark:text-white">{Math.min(visible, filtered.length)}</strong> of <strong className="text-stone-950 dark:text-white">{filtered.length}</strong> {filtered.length === 1 ? "matching article" : "matching articles"}{hasFilters ? ` (${posts.length} total)` : ""}</p>
         {hasFilters && <button type="button" onClick={clear} className="inline-flex items-center gap-1.5 font-bold text-teal-800 hover:underline dark:text-teal-300"><X className="h-4 w-4" /> Clear all filters</button>}
       </div>
 
